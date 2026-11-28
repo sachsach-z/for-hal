@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c9b2ee">
+  <title>For you 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="passwordPage" class="screen active">
+      <div class="paper-card password-card">
+        <p class="eyebrow">A little something for you</p>
+        <h1>Before you come in…</h1>
+        <label for="passwordInput" class="sr-only">Password</label>
+        <input id="passwordInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter the 4-digit password" autocomplete="off">
+        <button id="unlockButton" class="primary-button">Unlock</button>
+        <p id="passwordMessage" class="message" aria-live="polite"></p>
+        <div class="hint">
+          <span class="hint-label">Hint</span>
+          <p>The eleventh page of the year holds a number one less than thirty. What special day am I?</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="approvedPage" class="screen">
+      <div class="image-stage">
+        <img src="assets/images/approved-cat.webp" alt="Approved cat image">
+        <button class="primary-button" id="continueFromApproved">Continue</button>
+      </div>
+    </section>
+
+    <section id="boxPage" class="screen">
+      <div class="page-heading"><p class="eyebrow">A surprise for you</p><h1>Open it po</h1></div>
+      <button class="image-button" id="openBoxButton" aria-label="Open the surprise box">
+        <img src="assets/images/closed-box.webp" alt="Closed surprise box">
+      </button>
+      <p class="soft-note">Tap the box</p>
+    </section>
+
+    <section id="openedBoxPage" class="screen">
+      <div class="page-heading"><p class="eyebrow">A little box of things</p><h1>For you</h1></div>
+      <div class="box-image-wrap">
+        <img id="openedBoxImage" src="assets/images/open-box.webp" alt="Opened surprise box with notebook, cassette, envelope and decorations">
+        <!-- Invisible clickable areas only: objects remain part of the original single image. -->
+        <button class="hotspot notebook-hotspot" id="notebookHotspot" aria-label="Open the notebook"></button>
+        <button class="hotspot cassette-hotspot" id="cassetteHotspot" aria-label="Open the playlist"></button>
+      </div>
+      <p class="soft-note">Tap the notebook or cassette</p>
+    </section>
+
+    <section id="notebookPage" class="screen">
+      <div class="page-heading"><p class="eyebrow">Twelve little letters</p><h1>Some letters for u</h1></div>
+      <div id="letterButtons" class="letter-grid"></div>
+      <button class="text-button back-button" data-back="openedBoxPage">← Back to the box</button>
+    </section>
+
+    <section id="letterPage" class="screen">
+      <article class="letter-paper">
+        <button class="text-button" id="backToLetters">← All letters</button>
+        <p class="eyebrow" id="letterTitle"></p>
+        <h1 id="letterGreeting"></h1>
+        <div id="letterBody" class="letter-body"></div>
+      </article>
+    </section>
+
+    <section id="playlistPage" class="screen">
+      <div class="playlist-card">
+        <div class="vinyl-area" aria-hidden="true"><div class="vinyl"><div class="vinyl-center"></div></div></div>
+        <h1>Playlist for you</h1>
+        <div id="songList" class="song-list"></div>
+        <div class="player">
+          <p id="nowPlaying">Choose a song</p>
+          <audio id="audioPlayer" controls preload="none"></audio>
+        </div>
+        <button class="text-button" data-back="openedBoxPage">← Back to the box</button>
+      </div>
+    </section>
+
+    <section id="wrongPage" class="screen">
+      <div class="image-stage">
+        <img src="assets/images/not-approved-cat.webp" alt="No approved cat image">
+        <button class="primary-button" id="tryAgainButton">Try again</button>
+      </div>
+    </section>
+  </main>
+  <script src="letters.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
